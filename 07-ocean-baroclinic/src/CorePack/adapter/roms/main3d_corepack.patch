@@ -1,0 +1,40 @@
+--- a/ROMS/Nonlinear/main3d.F
++++ b/ROMS/Nonlinear/main3d.F
+@@ -139,6 +139,10 @@
+       USE step3d_t_mod,         ONLY : step3d_t
+ # endif
+       USE step3d_uv_mod,        ONLY : step3d_uv
++      USE roms_baroclinic_adapter, ONLY :                         &
++     &             baroclinic_prepare_roms,                       &
++     &             baroclinic_momentum_roms,                      &
++     &             baroclinic_tracer_roms
+ # ifdef FLOATS
+       USE step_floats_mod,      ONLY : step_floats
+ # endif
+@@ -638,7 +642,7 @@
+             DO ig=1,GridsInLayer(nl)
+               ng=GridNumber(ig,nl)
+               DO tile=last_tile(ng),first_tile(ng),-1
+-                CALL rhs3d (ng, tile)
++                CALL baroclinic_prepare_roms (ng, tile)
+ # ifdef MY25_MIXING
+                 CALL my25_prestep (ng, tile)
+ # elif defined GLS_MIXING
+@@ -996,7 +1000,7 @@
+             DO ig=1,GridsInLayer(nl)
+               ng=GridNumber(ig,nl)
+               DO tile=last_tile(ng),first_tile(ng),-1
+-                CALL step3d_uv (ng, tile)
++                CALL baroclinic_momentum_roms (ng, tile)
+               END DO
+ !$OMP BARRIER
+             END DO
+@@ -1064,7 +1068,7 @@
+             DO ig=1,GridsInLayer(nl)
+               ng=GridNumber(ig,nl)
+               DO tile=last_tile(ng),first_tile(ng),-1
+-                CALL step3d_t (ng, tile)
++                CALL baroclinic_tracer_roms (ng, tile)
+               END DO
+ !$OMP BARRIER
+             END DO

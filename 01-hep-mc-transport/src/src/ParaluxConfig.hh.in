@@ -1,0 +1,66 @@
+#ifndef PARALUX_CONFIG_H
+#define PARALUX_CONFIG_H
+
+#define APP_VER_NUM "@APP_VER_NUM@"
+
+#include "DMTConfig.h"
+
+/** Define if we are building natively on Windows */
+#cmakedefine APPLE
+
+#cmakedefine HAVE_CONFIG_H
+#cmakedefine01 HAVE_PWD_H
+/* Define to 1 if you have the <sched.h> header */
+#cmakedefine01 HAVE_SYS_TIME_H
+#cmakedefine01 HAVE_SYS_CTL_H
+
+#cmakedefine01 HAVE_SCHED_H
+#cmakedefine01 HAVE_PTHREAD_H
+/* Define to 1 if mm_malloc.h is present, otherwise 0 */
+#cmakedefine01 HAVE_MM_MALLOC_H
+/* Define to 1 if malloc.h is present, otherwise 0 */
+#cmakedefine01 HAVE_MALLOC_H
+/* Define to 1 if xmmintrin.h is present, otherwise 0 */
+#cmakedefine01 HAVE_XMMINTRIN_H
+
+#cmakedefine HAVE_STDINT_H
+#cmakedefine HAVE_INTTYPES_H
+
+/* Define to 1 if you have the C++11 <regex> header file. */
+#cmakedefine01 HAVE_CXX11_REGEX
+
+#cmakedefine HAVE_POPEN
+#cmakedefine HAVE_MKSTEMP
+#cmakedefine01 HAVE_SYSCONF
+#cmakedefine01 HAVE_CTIME_S
+#cmakedefine HAVE_STRNCASECMP
+
+/* Define for Linux pthread_setaffinity_np */
+#cmakedefine HAVE_PTHREAD_SETAFFINITY
+
+#cmakedefine USE_MPI
+#cmakedefine DEBUG_PHOTON
+
+#define MASTER_SLEEP_SECONDS 5
+#cmakedefine01 HAVE_UNISTD_H
+
+#define BUILD_TIMESTAMP "@BUILD_TIMESTAMP@"
+/** C compiler used to build */
+#define BUILD_C_COMPILER "@BUILD_C_COMPILER@"
+
+#define CMAKE_BUILD_TYPE "@CMAKE_BUILD_TYPE_UPPER@"
+
+/** C++ compiler flags used to build, or empty string if no C++ */
+#define BUILD_CXX_COMPILER "@BUILD_CXX_COMPILER@"
+
+/** Installation prefix (default location of data files) */
+#define CMAKE_INSTALL_PREFIX "@CMAKE_INSTALL_PREFIX@"
+
+/** Source directory for the build */
+#define CMAKE_SOURCE_DIR "@CMAKE_SOURCE_DIR@"
+
+/** Binary directory for the build */
+#define CMAKE_BINARY_DIR "@CMAKE_BINARY_DIR@"
+
+
+#endif

@@ -1,0 +1,12 @@
+#ifndef DMT_CONFIG_HH
+#define DMT_CONFIG_HH 1
+
+#cmakedefine USE_MPI
+#cmakedefine USE_ROOT
+
+#define MASTER_SLEEP_SECONDS 5
+#cmakedefine01 HAVE_UNISTD_H
+/* Define to 1 if yo have the <pwd.h> header file. */
+#cmakedefine HAVE_EXECINFO_H
+
+#endif

@@ -1,0 +1,35 @@
+# - Locate G4DMT library
+# in a directory defined via  G4DMT_PREFIX environment variable
+# Defines:  G4DMT_FOUND
+#           G4DMT_INCLUDE_DIRS
+#           G4DMT_LIBRARIES
+#           G4DMT_LIBRARY_DIR
+#           G4DMT_DEFINITIONS
+# Note: this file could eventually be moved into geant4/cmake/Modules/ .
+
+# look if an environment variable G4DMT_PREFIX exists
+# -G4DMT_PREFIX
+set(G4DMT_LIB_PATH @CMAKE_INSTALL_PREFIX@/lib)
+if ($ENV{G4DMT_PREFIX})
+  list(insert G4DMT_LIB_PATH 0 $ENV{G4DMT_PREFIX}/lib)
+endif()
+
+find_library(G4DMT_LIBRARIES NAMES G4DMT PATHS ${G4DMT_LIB_PATH})
+if (G4DMT_LIBRARIES)
+   set(G4DMT_FOUND TRUE)
+   set(G4DMT_VERSION "@G4DMT_VERSION@")
+   set(G4DMT_BUILD_TYPE "@CMAKE_BUILD_TYPE@")
+   set(G4DMT_USE_MPI @USE_MPI@)
+   set(G4DMT_DEFINITIONS -DUSE_G4DMT)
+   get_filename_component(G4DMT_LIBRARY_DIR ${G4DMT_LIBRARIES} DIRECTORY)
+   get_filename_component(G4DMT_PREFIX ${G4DMT_LIBRARY_DIR}/.. ABSOLUTE)
+   set(G4DMT_INCLUDE_DIRS ${G4DMT_PREFIX}/include)
+   message(STATUS "Found G4DMT in ${G4DMT_LIBRARIES}")
+   message(STATUS "G4DMT_INCLUDE_DIRS = ${G4DMT_INCLUDE_DIRS}")
+   message(STATUS "G4DMT_LIBRARY_DIR = ${G4DMT_LIBRARY_DIR}")
+   message(STATUS "G4DMT_DEFINITIONS = ${G4DMT_DEFINITIONS}")
+else()
+   set(G4DMT_FOUND FALSE)
+   message(STATUS "G4DMT library not found in ${G4DMT_LIB_PATH}; try to set a G4DMT_PREFIX environment variable
+           to the base installation path or add -DG4DMT_PREFIX = to the cmake command")
+endif()
